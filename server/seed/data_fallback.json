@@ -1,0 +1,943 @@
+{
+  "complaints": [
+    {
+      "_id": "6a989f5fd953d795f01b9bc6",
+      "id": "RG-2026-0016",
+      "complaintId": "RG-2026-0016",
+      "description": "Severe radial pavement collapse with standing rainwater on MG Road",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+      "videoUrl": "",
+      "latitude": 12.9725,
+      "longitude": 77.595,
+      "address": "Near Trinity Metro Station, Ward 4",
+      "status": "Resolved",
+      "severity": "Critical",
+      "riskScore": 92,
+      "aiConfidence": 96.5,
+      "aiDetectedIssue": "Severe Waterlogging / Drainage Overflow",
+      "aiReasoning": "Standing stormwater detected exceeding 15cm depth. High hydroplaning hazard and structural road foundation softening.",
+      "hazardFactors": [
+        "Blocked storm drain inlet",
+        "Electrical conduit risk",
+        "Heavy commuter corridor"
+      ],
+      "possibleDuplicate": false,
+      "duplicateOf": null,
+      "duplicateDistance": null,
+      "department": "Stormwater / Drainage Department",
+      "priority": "P1 - Critical",
+      "deadline": "2026-09-03T10:12:47.033Z",
+      "escalated": false,
+      "escalationReason": "",
+      "beforeImage": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+      "afterImage": "",
+      "repairNotes": "",
+      "repairSubmittedAt": null,
+      "verificationScore": 97,
+      "verificationStatus": "VERIFIED",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T22:12:47.033Z",
+          "note": "Citizen submitted complaint at coordinates (12.9725, 77.5950).",
+          "_id": "6a989f5fd953d795f01b9bc7"
+        },
+        {
+          "stage": "AI Analysis",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T22:12:48.033Z",
+          "note": "AI Vision Engine verified: Severe Waterlogging / Drainage Overflow (Confidence: 96.5%, Risk: 92/100, Severity: Critical).",
+          "_id": "6a989f5fd953d795f01b9bc8"
+        },
+        {
+          "stage": "Auto-Routing",
+          "status": "Assigned",
+          "timestamp": "2026-09-02T22:12:49.033Z",
+          "note": "Auto-routed to Stormwater / Drainage Department with priority P1 - Critical. SLA deadline set to 12h.",
+          "_id": "6a989f5fd953d795f01b9bc9"
+        },
+        {
+          "stage": "Work Started",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T22:12:47.265Z",
+          "note": "Officer initiated repair work on-site with road maintenance team.",
+          "_id": "6a989f5fd953d795f01b9bcd"
+        },
+        {
+          "stage": "AI Repair Verification",
+          "status": "Resolved",
+          "timestamp": "2026-09-02T22:12:47.390Z",
+          "note": "AI Verification Engine: VERIFIED (97% match). Defect crater completely filled with dense asphalt. Surface is flush with roadway and edge seals verified.",
+          "_id": "6a989f5fd953d795f01b9bd0"
+        }
+      ],
+      "reportedBy": "Citizen Vikram Seth",
+      "createdAt": "2026-09-02T22:12:47.033Z",
+      "__v": 0,
+      "verificationDetails": {
+        "surfaceLeveling": {
+          "passed": true,
+          "score": 94,
+          "note": "Asphalt patch leveled flush with surrounding pavement."
+        },
+        "debrisClearance": {
+          "passed": true,
+          "score": 98,
+          "note": "All loose gravel and construction debris cleared."
+        },
+        "edgeSealing": {
+          "passed": true,
+          "score": 92,
+          "note": "Hot bitumen emulsion sealant applied to all perimeter seams."
+        },
+        "structuralCompaction": {
+          "passed": true,
+          "score": 95,
+          "note": "Vibratory plate compaction density verified."
+        }
+      }
+    },
+    {
+      "id": "RG-2026-0001",
+      "complaintId": "RG-2026-0001",
+      "description": "Deep hazardous pothole in central lane, causing vehicle swerving and near collisions.",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.9716,
+      "longitude": 77.5946,
+      "address": "MG Road Junction, Ward 4",
+      "status": "Assigned",
+      "severity": "Critical",
+      "riskScore": 94,
+      "aiConfidence": 96.2,
+      "aiDetectedIssue": "Critical Multi-Lane Pothole Crater (>12cm depth)",
+      "aiReasoning": "AI computer vision detected severe depression in primary vehicular lane. High rollover and suspension collapse risk.",
+      "hazardFactors": [
+        "Arterial high-speed corridor",
+        "Nighttime shadow hazard",
+        "Depth estimated 14cm"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P1 - Critical",
+      "createdAt": "2026-09-02T17:11:52.161Z",
+      "deadline": "2026-09-03T05:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Aditi Sharma",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T17:11:52.161Z",
+          "note": "Citizen submitted photo with GPS pin."
+        },
+        {
+          "stage": "AI Triaged",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T17:17:52.161Z",
+          "note": "Vision model classified Critical Pothole (96.2% confidence)."
+        },
+        {
+          "stage": "Department Assigned",
+          "status": "Assigned",
+          "timestamp": "2026-09-02T17:41:52.161Z",
+          "note": "Auto-routed to PWD / Roads Dept with P1 priority."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0002",
+      "complaintId": "RG-2026-0002",
+      "description": "Severe waterlogging overflowing onto pedestrian sidewalk after rain. Drainage completely blocked.",
+      "issueType": "Waterlogging",
+      "imageUrl": "https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.981,
+      "longitude": 77.601,
+      "address": "Commercial Street Crossway, Ward 7",
+      "status": "In Progress",
+      "severity": "Critical",
+      "riskScore": 91,
+      "aiConfidence": 95.8,
+      "aiDetectedIssue": "Severe Waterlogging / Drainage Overflow",
+      "aiReasoning": "Standing water covering 75% of roadway width. Risk of electrical ground faults and vehicle engine stall.",
+      "hazardFactors": [
+        "Storm inlet blockage",
+        "Bus route impacted",
+        "Water depth > 18cm"
+      ],
+      "possibleDuplicate": false,
+      "department": "Stormwater / Drainage Department",
+      "priority": "P1 - Critical",
+      "createdAt": "2026-09-02T14:11:52.161Z",
+      "deadline": "2026-09-03T02:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Karthik Rao",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T14:11:52.161Z",
+          "note": "Reported by local merchant."
+        },
+        {
+          "stage": "AI Triaged",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T14:17:52.161Z",
+          "note": "AI classified stormwater drainage failure."
+        },
+        {
+          "stage": "Department Assigned",
+          "status": "Assigned",
+          "timestamp": "2026-09-02T14:41:52.161Z",
+          "note": "Assigned to Stormwater Team 2."
+        },
+        {
+          "stage": "Work Started",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T20:11:52.161Z",
+          "note": "Drainage suction truck deployed to site."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0003",
+      "complaintId": "RG-2026-0003",
+      "description": "Substantial pothole near bus terminal entrance.",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.965,
+      "longitude": 77.608,
+      "address": "Richmond Circle Terminal Gate, Ward 5",
+      "status": "In Progress",
+      "severity": "High",
+      "riskScore": 78,
+      "aiConfidence": 93.1,
+      "aiDetectedIssue": "Pothole (Deep Asphalt Crater)",
+      "aiReasoning": "Pothole located in transit deceleration zone.",
+      "hazardFactors": [
+        "Heavy bus axle loads",
+        "Pedestrian zebra crossing within 20m"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-02T04:11:52.161Z",
+      "deadline": "2026-09-03T04:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Vikram Mehta",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T04:11:52.161Z",
+          "note": "Complaint logged via mobile web."
+        },
+        {
+          "stage": "AI Triaged",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T04:17:52.161Z",
+          "note": "AI verified severity as High."
+        },
+        {
+          "stage": "Work Started",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T19:11:52.161Z",
+          "note": "Road repair crew on-site with cold-mix asphalt."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0004",
+      "complaintId": "RG-2026-0004",
+      "description": "Big pothole right at Richmond Circle bus stand entrance, cars getting stuck.",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.9651,
+      "longitude": 77.6081,
+      "address": "Richmond Circle Bus Entry, Ward 5",
+      "status": "Assigned",
+      "severity": "High",
+      "riskScore": 76,
+      "aiConfidence": 92.5,
+      "aiDetectedIssue": "Pothole (Deep Asphalt Crater)",
+      "aiReasoning": "Duplicate defect detected. Geographic proximity within 12 meters of active complaint RG-2026-0003.",
+      "hazardFactors": [
+        "Transit zone congestion"
+      ],
+      "possibleDuplicate": true,
+      "duplicateOf": "RG-2026-0003",
+      "duplicateDistance": 12,
+      "department": "PWD / Roads Department",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-02T20:11:52.161Z",
+      "deadline": "2026-09-03T20:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Sunita Patel",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T20:11:52.161Z",
+          "note": "Reported by commuter."
+        },
+        {
+          "stage": "AI Analysis",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T20:17:52.161Z",
+          "note": "AI flagged potential duplicate of RG-2026-0003 (12m proximity)."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0005",
+      "complaintId": "RG-2026-0005",
+      "description": "Large bough from street tree broke during windstorm, blocking entire lane.",
+      "issueType": "Road Obstruction",
+      "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.975,
+      "longitude": 77.585,
+      "address": "Cubbon Park West Perimeter, Ward 2",
+      "status": "In Progress",
+      "severity": "High",
+      "riskScore": 82,
+      "aiConfidence": 94.7,
+      "aiDetectedIssue": "Road Obstruction / Fallen Tree Bough",
+      "aiReasoning": "Substantial tree limb obstructing driving lane. Two-wheeler hazard.",
+      "hazardFactors": [
+        "Full right-hand lane blocked",
+        "Poor evening illumination"
+      ],
+      "possibleDuplicate": false,
+      "department": "Municipal Enforcement",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-02T12:11:52.161Z",
+      "deadline": "2026-09-03T12:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Officer Rao (Patrol)",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T12:11:52.161Z",
+          "note": "Logged during routine civic patrol."
+        },
+        {
+          "stage": "Enforcement Dispatched",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T20:11:52.161Z",
+          "note": "Chainsaw clearance squad arriving."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0006",
+      "complaintId": "RG-2026-0006",
+      "description": "Critical road collapse near metro pillar excavation, deadline passed without response!",
+      "issueType": "Damaged Road",
+      "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.955,
+      "longitude": 77.575,
+      "address": "South End Main Blvd, Ward 9",
+      "status": "Escalated",
+      "severity": "Critical",
+      "riskScore": 98,
+      "aiConfidence": 98.4,
+      "aiDetectedIssue": "Critical Structural Pavement Collapse",
+      "aiReasoning": "Structural road bed cave-in adjacent to high-traffic corridor.",
+      "hazardFactors": [
+        "Immediate rollover hazard",
+        "Metro pillar foundation adjacent",
+        "Deadline breached by 6 hours"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P1 - Critical",
+      "createdAt": "2026-09-02T02:11:52.161Z",
+      "deadline": "2026-09-02T14:11:52.161Z",
+      "escalated": true,
+      "escalationReason": "Complaint escalated due to missed deadline.",
+      "reportedBy": "Metro Safety Marshall",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T02:11:52.161Z",
+          "note": "Critical alert submitted."
+        },
+        {
+          "stage": "AI Triaged",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T02:17:52.161Z",
+          "note": "Emergency classification (98.4% confidence)."
+        },
+        {
+          "stage": "Assigned",
+          "status": "Assigned",
+          "timestamp": "2026-09-02T02:41:52.161Z",
+          "note": "Routed to PWD Emergency Team."
+        },
+        {
+          "stage": "SLA Breach",
+          "status": "Escalated",
+          "timestamp": "2026-09-02T14:11:52.161Z",
+          "note": "SLA expired without work commencement. Escalated to Municipal Commissioner."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0007",
+      "complaintId": "RG-2026-0007",
+      "description": "Dangerous pothole repaired by municipal crew. AI verified resolution with before & after image proof.",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+      "beforeImage": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+      "afterImage": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.988,
+      "longitude": 77.592,
+      "address": "Palace Cross Road, Ward 1",
+      "status": "Resolved",
+      "severity": "High",
+      "riskScore": 72,
+      "aiConfidence": 94,
+      "aiDetectedIssue": "Pothole (Repaired)",
+      "aiReasoning": "Original pothole filled with hot-mix bitumen. Surface level flush.",
+      "hazardFactors": [
+        "Resolved"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-01T16:11:52.161Z",
+      "deadline": "2026-09-02T16:11:52.161Z",
+      "escalated": false,
+      "repairNotes": "Crater excavated, hot-mix asphalt filled, compacted with 2-ton vibratory roller, seams bitumen sealed.",
+      "repairSubmittedAt": "2026-09-02T18:11:52.161Z",
+      "verificationScore": 94,
+      "verificationStatus": "VERIFIED",
+      "verificationDetails": {
+        "surfaceLeveling": {
+          "passed": true,
+          "score": 95,
+          "note": "Asphalt flush with road grade."
+        },
+        "debrisClearance": {
+          "passed": true,
+          "score": 98,
+          "note": "Site fully cleared."
+        },
+        "edgeSealing": {
+          "passed": true,
+          "score": 92,
+          "note": "Water-impermeable seal verified."
+        },
+        "structuralCompaction": {
+          "passed": true,
+          "score": 91,
+          "note": "Density standard met."
+        }
+      },
+      "reportedBy": "Arun Kumar",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-01T16:11:52.161Z",
+          "note": "Complaint logged."
+        },
+        {
+          "stage": "Work Commenced",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T10:11:52.161Z",
+          "note": "Asphalt crew deployed."
+        },
+        {
+          "stage": "Repair Uploaded",
+          "status": "Repair Submitted",
+          "timestamp": "2026-09-02T18:11:52.161Z",
+          "note": "Officer submitted after-repair photo."
+        },
+        {
+          "stage": "AI Verified",
+          "status": "Resolved",
+          "timestamp": "2026-09-02T18:23:52.161Z",
+          "note": "AI Repair Verification Engine verified patch (94% score). Closed."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0008",
+      "complaintId": "RG-2026-0008",
+      "description": "Pothole repaired on Ring Road. Pending municipal AI verification demo!",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "beforeImage": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "afterImage": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.96,
+      "longitude": 77.64,
+      "address": "Intermediate Ring Road, Ward 12",
+      "status": "Verification Pending",
+      "severity": "High",
+      "riskScore": 75,
+      "aiConfidence": 92,
+      "aiDetectedIssue": "Pothole Defect",
+      "aiReasoning": "Awaiting AI before/after image comparison validation.",
+      "hazardFactors": [
+        "Fast-moving traffic"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-02T08:11:52.161Z",
+      "deadline": "2026-09-03T08:11:52.161Z",
+      "escalated": false,
+      "repairNotes": "Patch applied by Crew Delta. Ready for automated verification.",
+      "repairSubmittedAt": "2026-09-02T21:41:52.161Z",
+      "verificationScore": 0,
+      "verificationStatus": "Pending",
+      "reportedBy": "Naveen Swamy",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T08:11:52.161Z",
+          "note": "Reported by motorist."
+        },
+        {
+          "stage": "In Progress",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T16:11:52.161Z",
+          "note": "Road repair underway."
+        },
+        {
+          "stage": "Repair Submitted",
+          "status": "Verification Pending",
+          "timestamp": "2026-09-02T21:41:52.161Z",
+          "note": "Officer submitted after-image. Awaiting AI verification."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0009",
+      "complaintId": "RG-2026-0009",
+      "description": "Extensive alligator cracking and asphalt rutting stretching over 40 meters.",
+      "issueType": "Damaged Road",
+      "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.94,
+      "longitude": 77.62,
+      "address": "Koramangala 80ft Road, Ward 8",
+      "status": "Assigned",
+      "severity": "Medium",
+      "riskScore": 62,
+      "aiConfidence": 89.2,
+      "aiDetectedIssue": "Damaged Road (Alligator Cracking & Fatigue)",
+      "aiReasoning": "Sub-base pavement fatigue requires resurfacing before monsoon.",
+      "hazardFactors": [
+        "Pavement raveling",
+        "Heavy monsoon vulnerability"
+      ],
+      "possibleDuplicate": false,
+      "department": "Roads Department",
+      "priority": "P3 - Medium",
+      "createdAt": "2026-09-02T06:11:52.161Z",
+      "deadline": "2026-09-04T06:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Deepa Sen",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T06:11:52.161Z",
+          "note": "Submitted via citizen portal."
+        },
+        {
+          "stage": "AI Triaged",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T06:23:52.161Z",
+          "note": "Classified Medium Severity."
+        },
+        {
+          "stage": "Assigned",
+          "status": "Assigned",
+          "timestamp": "2026-09-02T06:59:52.161Z",
+          "note": "Scheduled with Roads Department."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0010",
+      "complaintId": "RG-2026-0010",
+      "description": "Stormwater drain grate dislodged, causing huge water pool and pedestrian hazard.",
+      "issueType": "Waterlogging",
+      "imageUrl": "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.99,
+      "longitude": 77.56,
+      "address": "Malleshwaram 8th Cross, Ward 3",
+      "status": "Escalated",
+      "severity": "High",
+      "riskScore": 85,
+      "aiConfidence": 94.1,
+      "aiDetectedIssue": "Waterlogging / Dislodged Drain Grate",
+      "aiReasoning": "Dislodged iron grate creating submerged puncture hazard.",
+      "hazardFactors": [
+        "Submerged open drain",
+        "Pedestrian school crossing nearby",
+        "Deadline missed"
+      ],
+      "possibleDuplicate": false,
+      "department": "Stormwater / Drainage Department",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-01T16:11:52.161Z",
+      "deadline": "2026-09-02T16:11:52.161Z",
+      "escalated": true,
+      "escalationReason": "Complaint escalated due to missed deadline.",
+      "reportedBy": "Subhash Chandra",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-01T16:11:52.161Z",
+          "note": "Reported."
+        },
+        {
+          "stage": "Assigned",
+          "status": "Assigned",
+          "timestamp": "2026-09-01T17:11:52.161Z",
+          "note": "Assigned to Stormwater Dept."
+        },
+        {
+          "stage": "Escalated",
+          "status": "Escalated",
+          "timestamp": "2026-09-02T16:11:52.161Z",
+          "note": "Breached 24h deadline. Escalated to Commissioner."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0011",
+      "complaintId": "RG-2026-0011",
+      "description": "Fallen construction metal debris and bricks scattered across two-wheeler lane.",
+      "issueType": "Road Obstruction",
+      "imageUrl": "https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.925,
+      "longitude": 77.59,
+      "address": "Bannerghatta Road Flyover Exit, Ward 11",
+      "status": "Submitted",
+      "severity": "Medium",
+      "riskScore": 59,
+      "aiConfidence": 90.3,
+      "aiDetectedIssue": "Road Obstruction / Construction Rubble",
+      "aiReasoning": "Scattered bricks and loose debris on flyover ramp.",
+      "hazardFactors": [
+        "Skid risk for bikes"
+      ],
+      "possibleDuplicate": false,
+      "department": "Municipal Enforcement",
+      "priority": "P3 - Medium",
+      "createdAt": "2026-09-02T21:11:52.161Z",
+      "deadline": "2026-09-04T21:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Gaurav Jain",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T21:11:52.161Z",
+          "note": "Fresh report from citizen mobile camera."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0012",
+      "complaintId": "RG-2026-0012",
+      "description": "Minor shoulder erosion and hairline pavement cracking along residential side street.",
+      "issueType": "Other",
+      "imageUrl": "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.932,
+      "longitude": 77.615,
+      "address": "BTM 2nd Stage 16th Main, Ward 10",
+      "status": "Assigned",
+      "severity": "Low",
+      "riskScore": 28,
+      "aiConfidence": 87.5,
+      "aiDetectedIssue": "Minor Shoulder Pavement Wear",
+      "aiReasoning": "Low-speed residential zone. No immediate disruption to vehicle transit.",
+      "hazardFactors": [
+        "Non-arterial residential lane"
+      ],
+      "possibleDuplicate": false,
+      "department": "Roads Department",
+      "priority": "P4 - Low",
+      "createdAt": "2026-09-02T10:11:52.161Z",
+      "deadline": "2026-09-05T10:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Pooja Iyer",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T10:11:52.161Z",
+          "note": "Reported."
+        },
+        {
+          "stage": "AI Triaged",
+          "status": "AI Verified",
+          "timestamp": "2026-09-02T10:17:52.161Z",
+          "note": "Classified Low Priority (P4)."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0013",
+      "complaintId": "RG-2026-0013",
+      "description": "Major water leakage from municipal main line creating massive road ponding.",
+      "issueType": "Waterlogging",
+      "imageUrl": "https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.968,
+      "longitude": 77.567,
+      "address": "Chamarajpet 5th Main, Ward 6",
+      "status": "In Progress",
+      "severity": "Critical",
+      "riskScore": 93,
+      "aiConfidence": 96,
+      "aiDetectedIssue": "Pipe Burst / Road Flooding",
+      "aiReasoning": "Pressurized water pipe fracture causing road flooding and sub-grade erosion.",
+      "hazardFactors": [
+        "Foundation undermining",
+        "Loss of potable water",
+        "Traffic stall"
+      ],
+      "possibleDuplicate": false,
+      "department": "Stormwater / Drainage Department",
+      "priority": "P1 - Critical",
+      "createdAt": "2026-09-02T18:11:52.161Z",
+      "deadline": "2026-09-03T06:11:52.161Z",
+      "escalated": false,
+      "reportedBy": "Ward Councillor Office",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-02T18:11:52.161Z",
+          "note": "Emergency notification."
+        },
+        {
+          "stage": "Team Dispatched",
+          "status": "In Progress",
+          "timestamp": "2026-09-02T20:41:52.161Z",
+          "note": "Water supply valve shut off; dewatering underway."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0014",
+      "complaintId": "RG-2026-0014",
+      "description": "Dangerous pothole repaired and resurfaced last week. High durability recorded.",
+      "issueType": "Pothole",
+      "imageUrl": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "beforeImage": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "afterImage": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.984,
+      "longitude": 77.62,
+      "address": "Old Airport Road Junction, Ward 13",
+      "status": "Resolved",
+      "severity": "Medium",
+      "riskScore": 54,
+      "aiConfidence": 91,
+      "aiDetectedIssue": "Pothole (Repaired)",
+      "aiReasoning": "Bituminous leveling completed.",
+      "hazardFactors": [
+        "Resolved"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P3 - Medium",
+      "createdAt": "2026-08-31T22:11:52.161Z",
+      "deadline": "2026-09-01T22:11:52.161Z",
+      "escalated": false,
+      "repairNotes": "Standard patch completed by Ward 13 PWD contractor.",
+      "repairSubmittedAt": "2026-09-02T00:11:52.161Z",
+      "verificationScore": 92,
+      "verificationStatus": "VERIFIED",
+      "verificationDetails": {
+        "surfaceLeveling": {
+          "passed": true,
+          "score": 93,
+          "note": "Level within 2mm tolerance."
+        },
+        "debrisClearance": {
+          "passed": true,
+          "score": 96,
+          "note": "Clean."
+        },
+        "edgeSealing": {
+          "passed": true,
+          "score": 90,
+          "note": "Joints sealed."
+        }
+      },
+      "reportedBy": "Sanjay Dutt",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-08-31T22:11:52.161Z",
+          "note": "Reported."
+        },
+        {
+          "stage": "Completed",
+          "status": "Resolved",
+          "timestamp": "2026-09-02T02:11:52.161Z",
+          "note": "AI Verified & Closed."
+        }
+      ]
+    },
+    {
+      "id": "RG-2026-0015",
+      "complaintId": "RG-2026-0015",
+      "description": "Overdue high-risk road subsidence near bridge embankment, requiring immediate municipal engineering inspection.",
+      "issueType": "Damaged Road",
+      "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80",
+      "latitude": 12.952,
+      "longitude": 77.589,
+      "address": "Lalbagh Southern Overpass, Ward 4",
+      "status": "Escalated",
+      "severity": "High",
+      "riskScore": 88,
+      "aiConfidence": 95.3,
+      "aiDetectedIssue": "Embankment Subsidence & Asphalt Shear",
+      "aiReasoning": "Lateral shear fissures indicating bridge approach settlement.",
+      "hazardFactors": [
+        "Bridge transition bump",
+        "Missed response window",
+        "Bus corridor"
+      ],
+      "possibleDuplicate": false,
+      "department": "PWD / Roads Department",
+      "priority": "P2 - High",
+      "createdAt": "2026-09-01T10:11:52.161Z",
+      "deadline": "2026-09-02T10:11:52.161Z",
+      "escalated": true,
+      "escalationReason": "Complaint escalated due to missed deadline.",
+      "reportedBy": "Civic Inspector Ramesh",
+      "timeline": [
+        {
+          "stage": "Reported",
+          "status": "Submitted",
+          "timestamp": "2026-09-01T10:11:52.161Z",
+          "note": "Logged during inspection."
+        },
+        {
+          "stage": "Overdue Alert",
+          "status": "Escalated",
+          "timestamp": "2026-09-02T10:11:52.161Z",
+          "note": "Exceeded 24h SLA. Marked ESCALATED for Commissioner review."
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Aditi Sharma",
+      "email": "citizen@roadguard.ai",
+      "mobile": "9876543210",
+      "role": "citizen",
+      "preferredLanguage": "en",
+      "passwordHash": "$2b$10$JPNM0f2fVbHgPWsnjgDnm.HJ6p.n9bJ4sqey0K.eVNfvHq2EJlwpy"
+    },
+    {
+      "id": "user-2",
+      "name": "Inspector Rajesh Kumar",
+      "email": "officer@roadguard.ai",
+      "mobile": "9876543211",
+      "role": "officer",
+      "department": "PWD / Roads Department",
+      "badgeNumber": "PWD-9941",
+      "preferredLanguage": "en",
+      "passwordHash": "$2b$10$M3BWPqxMh4KGshBTJBZy3uOa0qEy/zZ4fSEt6VGVkM/mW97ZwwNCC"
+    },
+    {
+      "id": "user-3",
+      "name": "Commissioner Sarah Vance",
+      "email": "admin@roadguard.ai",
+      "mobile": "9876543212",
+      "role": "admin",
+      "adminId": "ADM-1001",
+      "department": "Municipal Administration",
+      "preferredLanguage": "en",
+      "passwordHash": "$2b$10$EEgoLJ.a9wWszOg.ylj3sORv3MuUeGW4Da8/mmNCf7Xqx1exU2pqG"
+    }
+  ],
+  "departments": [
+    {
+      "id": "dept-1",
+      "name": "PWD / Roads Department",
+      "code": "PWD-ROADS",
+      "description": "Primary roadway maintenance and structural repairs",
+      "activeOfficers": 18,
+      "defaultSlaHours": 24
+    },
+    {
+      "id": "dept-2",
+      "name": "Roads Department",
+      "code": "CITY-ROADS",
+      "description": "Municipal arterial streets and surface repaving",
+      "activeOfficers": 14,
+      "defaultSlaHours": 48
+    },
+    {
+      "id": "dept-3",
+      "name": "Stormwater / Drainage Department",
+      "code": "DRAINAGE",
+      "description": "Catch basins, culverts, and flood waterlogging control",
+      "activeOfficers": 10,
+      "defaultSlaHours": 12
+    },
+    {
+      "id": "dept-4",
+      "name": "Municipal Enforcement",
+      "code": "ENFORCE",
+      "description": "Emergency road clearance, fallen hazards, and traffic obstruction",
+      "activeOfficers": 8,
+      "defaultSlaHours": 12
+    }
+  ],
+  "repairVerifications": [
+    {
+      "id": "VERIFY-1788387167429",
+      "complaintId": "RG-2026-0016",
+      "beforeImage": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=800&q=80",
+      "afterImage": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80",
+      "verificationScore": 97,
+      "status": "VERIFIED",
+      "aiModelVersion": "RoadGuard-CV-Verify-v2.4",
+      "metrics": {
+        "surfaceFlatnessScore": 94,
+        "edgeSealingScore": 92,
+        "debrisClearanceScore": 98,
+        "structuralIntegrity": 95
+      },
+      "notes": "Defect crater completely filled with dense asphalt. Surface is flush with roadway and edge seals verified.",
+      "_id": "6a989f5fd953d795f01b9bd2",
+      "verifiedAt": "2026-09-02T22:12:47.431Z",
+      "__v": 0
+    },
+    {
+      "id": "VERIFY-1788380295863",
+      "complaintId": "RG-2026-0008",
+      "beforeImage": "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?auto=format&fit=crop&w=800&q=80",
+      "afterImage": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=80",
+      "verificationScore": 98,
+      "status": "VERIFIED",
+      "metrics": {
+        "surfaceFlatnessScore": 94,
+        "edgeSealingScore": 92,
+        "debrisClearanceScore": 98,
+        "structuralIntegrity": 95
+      },
+      "notes": "Defect crater completely filled with dense asphalt. Surface is flush with roadway and edge seals verified."
+    }
+  ]
+}
