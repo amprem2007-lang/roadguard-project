@@ -1,6 +1,5 @@
 // API service layer for Road Guard AI
-
-const API_BASE = '/api';
+import { getApiUrl } from './apiConfig';
 
 async function parseApiResponse(res, fallbackError) {
   const contentType = res.headers.get('content-type') || '';
@@ -18,12 +17,14 @@ async function parseApiResponse(res, fallbackError) {
 
 export async function fetchComplaints(params = {}) {
   const query = new URLSearchParams(params).toString();
-  const res = await fetch(`${API_BASE}/complaints${query ? `?${query}` : ''}`);
+  const url = getApiUrl(`/complaints${query ? `?${query}` : ''}`);
+  const res = await fetch(url);
   return parseApiResponse(res, 'Failed to fetch complaints');
 }
 
 export async function fetchComplaintById(id) {
-  const res = await fetch(`${API_BASE}/complaints/${id}`);
+  const url = getApiUrl(`/complaints/${id}`);
+  const res = await fetch(url);
   return parseApiResponse(res, 'Failed to fetch complaint details');
 }
 
@@ -38,7 +39,8 @@ export async function submitComplaint(payload) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const res = await fetch(`${API_BASE}/complaints`, {
+  const url = getApiUrl('/complaints');
+  const res = await fetch(url, {
     method: 'POST',
     headers,
     body
@@ -47,7 +49,8 @@ export async function submitComplaint(payload) {
 }
 
 export async function startWork(id) {
-  const res = await fetch(`${API_BASE}/complaints/${id}/start-work`, {
+  const url = getApiUrl(`/complaints/${id}/start-work`);
+  const res = await fetch(url, {
     method: 'POST'
   });
   return parseApiResponse(res, 'Failed to start work on complaint');
@@ -64,7 +67,8 @@ export async function submitRepair(id, payload) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const res = await fetch(`${API_BASE}/complaints/${id}/repair`, {
+  const url = getApiUrl(`/complaints/${id}/repair`);
+  const res = await fetch(url, {
     method: 'POST',
     headers,
     body
@@ -73,7 +77,8 @@ export async function submitRepair(id, payload) {
 }
 
 export async function verifyRepair(id, options = {}) {
-  const res = await fetch(`${API_BASE}/complaints/${id}/verify`, {
+  const url = getApiUrl(`/complaints/${id}/verify`);
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(options)
@@ -82,26 +87,30 @@ export async function verifyRepair(id, options = {}) {
 }
 
 export async function fetchDashboardStats() {
-  const res = await fetch(`${API_BASE}/dashboard/stats`);
+  const url = getApiUrl('/dashboard/stats');
+  const res = await fetch(url);
   return parseApiResponse(res, 'Failed to fetch dashboard statistics');
 }
 
 export async function seedDemoData() {
-  const res = await fetch(`${API_BASE}/demo/seed`, {
+  const url = getApiUrl('/demo/seed');
+  const res = await fetch(url, {
     method: 'POST'
   });
   return parseApiResponse(res, 'Failed to seed database');
 }
 
 export async function simulateOverdue(id) {
-  const res = await fetch(`${API_BASE}/demo/simulate-overdue/${id}`, {
+  const url = getApiUrl(`/demo/simulate-overdue/${id}`);
+  const res = await fetch(url, {
     method: 'POST'
   });
   return parseApiResponse(res, 'Failed to simulate overdue');
 }
 
 export async function simulateDuplicate() {
-  const res = await fetch(`${API_BASE}/demo/simulate-duplicate`, {
+  const url = getApiUrl('/demo/simulate-duplicate');
+  const res = await fetch(url, {
     method: 'POST'
   });
   return parseApiResponse(res, 'Failed to simulate duplicate');
@@ -117,7 +126,8 @@ export async function analyzeImageStandalone(payload) {
     headers['Content-Type'] = 'application/json';
   }
 
-  const res = await fetch(`${API_BASE}/complaints/analyze-image`, {
+  const url = getApiUrl('/complaints/analyze-image');
+  const res = await fetch(url, {
     method: 'POST',
     headers,
     body

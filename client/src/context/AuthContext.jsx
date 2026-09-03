@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from '../i18n/LanguageContext';
+import { getApiUrl } from '../services/apiConfig';
 
 const AuthContext = createContext();
 
@@ -13,7 +14,7 @@ async function safeRequestJson(url, options = {}) {
   try {
     res = await fetch(url, options);
   } catch (err) {
-    throw new Error('Unable to reach Road Guard AI server. Please verify backend is running on port 5000.');
+    throw new Error('Unable to reach Road Guard AI backend server. Please verify network connectivity.');
   }
 
   const contentType = res.headers.get('content-type') || '';
@@ -27,12 +28,11 @@ async function safeRequestJson(url, options = {}) {
     }
   } else {
     const rawText = await res.text();
-    // Check if it's an error message or HTML document
     const cleanSnippet = rawText.replace(/<[^>]*>?/gm, '').trim();
     throw new Error(
       cleanSnippet && cleanSnippet.length < 150
         ? cleanSnippet
-        : `Server communication error (${res.status} ${res.statusText}). Please check backend service.`
+        : `Server communication error (${res.status} ${res.statusText}).`
     );
   }
 
@@ -45,6 +45,7 @@ async function safeRequestJson(url, options = {}) {
 
 export function AuthProvider({ children }) {
   const { setLanguage } = useTranslation();
+  
   const [token, setToken] = useState(() => {
     try {
       return localStorage.getItem(TOKEN_KEY) || null;
@@ -52,12 +53,17 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
+  
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isInitializingAuth, setIsInitializingAuth] = useState(true);
+
+  // Single-run initialization guard ref to guarantee zero loop executions
+  const hasInitializedRef = useRef(false);
 
   // Helper to persist or clear session token
-  const updateSession = (newToken, newUser) => {
-    if (newToken) {
+  const updateSession = useCallback((newToken, newUser) => {
+    if (newToken && newUser) {
       setToken(newToken);
       setUser(newUser);
       try {
@@ -79,19 +85,30 @@ export function AuthProvider({ children }) {
         console.error('Failed to clear token from localStorage:', e);
       }
     }
-  };
+  }, [setLanguage]);
 
-  // Check and restore session on page mount / refresh
+  // Check and restore session on application startup ONCE
   useEffect(() => {
+    if (hasInitializedRef.current) return;
+    hasInitializedRef.current = true;
+
     async function restoreSession() {
-      const storedToken = localStorage.getItem(TOKEN_KEY);
+      let storedToken = null;
+      try {
+        storedToken = localStorage.getItem(TOKEN_KEY);
+      } catch (e) {
+        console.warn('localStorage read error:', e);
+      }
+
       if (!storedToken) {
         setIsLoading(false);
+        setIsInitializingAuth(false);
         return;
       }
 
       try {
-        const data = await safeRequestJson('/api/auth/me', {
+        const verifyUrl = getApiUrl('/auth/me');
+        const data = await safeRequestJson(verifyUrl, {
           headers: {
             'Authorization': `Bearer ${storedToken}`
           }
@@ -99,26 +116,29 @@ export function AuthProvider({ children }) {
 
         if (data && data.success && data.user) {
           setUser(data.user);
+          setToken(storedToken);
           if (data.user.preferredLanguage) {
             setLanguage(data.user.preferredLanguage);
           }
         } else {
+          // Token invalid: clear state without reloading
           updateSession(null, null);
         }
       } catch (err) {
-        console.warn('Session restore note:', err.message);
+        console.warn('Authentication check failed, proceeding as logged-out:', err.message);
         updateSession(null, null);
       } finally {
         setIsLoading(false);
+        setIsInitializingAuth(false);
       }
     }
 
     restoreSession();
-  }, [setLanguage]);
+  }, [updateSession, setLanguage]);
 
   // Citizen Login
   const loginCitizen = async (identifier, password) => {
-    const data = await safeRequestJson('/api/auth/login', {
+    const data = await safeRequestJson(getApiUrl('/auth/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
@@ -130,7 +150,7 @@ export function AuthProvider({ children }) {
 
   // Municipal Officer Login
   const loginOfficer = async (identifier, password) => {
-    const data = await safeRequestJson('/api/auth/officer-login', {
+    const data = await safeRequestJson(getApiUrl('/auth/officer-login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
@@ -142,7 +162,7 @@ export function AuthProvider({ children }) {
 
   // Administrator Login
   const loginAdmin = async (identifier, password) => {
-    const data = await safeRequestJson('/api/auth/admin-login', {
+    const data = await safeRequestJson(getApiUrl('/auth/admin-login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
@@ -154,7 +174,7 @@ export function AuthProvider({ children }) {
 
   // Citizen Registration
   const registerCitizen = async (formPayload) => {
-    const data = await safeRequestJson('/api/auth/register', {
+    const data = await safeRequestJson(getApiUrl('/auth/register'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(formPayload)
@@ -164,11 +184,11 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
-  // Logout
+  // Logout - Never triggers page reload
   const logout = async () => {
     try {
       if (token) {
-        await safeRequestJson('/api/auth/logout', {
+        await safeRequestJson(getApiUrl('/auth/logout'), {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -188,6 +208,7 @@ export function AuthProvider({ children }) {
         role: user?.role || null,
         isAuthenticated: Boolean(user && token),
         isLoading,
+        isInitializingAuth,
         loginCitizen,
         loginOfficer,
         loginAdmin,

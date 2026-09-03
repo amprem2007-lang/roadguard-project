@@ -4,10 +4,11 @@ import { useAuth } from '../context/AuthContext';
 import { AccessDenied } from '../pages/AccessDenied';
 
 export function ProtectedRoute({ allowedRoles = [], children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, role, isLoading, isInitializingAuth } = useAuth();
   const location = useLocation();
 
-  if (isLoading) {
+  // Guard: wait until auth initialization completes before deciding to redirect
+  if (isInitializingAuth || isLoading) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-4">
         <div className="w-9 h-9 border-3 border-cyan-400 border-t-transparent rounded-full animate-spin" />

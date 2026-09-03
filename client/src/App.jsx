@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { LandingHero } from './components/LandingHero';
@@ -26,30 +26,29 @@ export function App() {
   // Global complaints and dashboard telemetry
   const [complaints, setComplaints] = useState([]);
   const [stats, setStats] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isDataLoading, setIsDataLoading] = useState(true);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
-      setIsLoading(true);
       const [compRes, statsRes] = await Promise.all([
-        fetchComplaints(),
-        fetchDashboardStats()
+        fetchComplaints().catch(() => ({ data: [] })),
+        fetchDashboardStats().catch(() => ({ data: null }))
       ]);
-      setComplaints(compRes.data || []);
-      setStats(statsRes.data || null);
+      setComplaints(compRes?.data || []);
+      setStats(statsRes?.data || null);
     } catch (err) {
-      console.error('Error fetching data:', err);
+      console.warn('Data telemetry notice:', err.message);
     } finally {
-      setIsLoading(false);
+      setIsDataLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadData();
     // Auto-refresh telemetry every 30 seconds for live civic updates
     const interval = setInterval(loadData, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [loadData]);
 
   // Determine active tab for navbar styling based on current path
   const getActiveTab = () => {
@@ -79,202 +78,193 @@ export function App() {
 
       {/* Main App Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
-        {isLoading && complaints.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 space-y-4">
-            <div className="w-10 h-10 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin" />
-            <p className="font-mono text-sm text-slate-400">Loading Road Guard AI civic telemetry...</p>
-          </div>
-        ) : (
-          <Routes>
-            {/* Public Overview & Landing */}
-            <Route path="/" element={<LandingHero onGetStarted={handleGetStarted} />} />
-            
-            {/* Authentication & Access Control Routes */}
-            <Route path="/login" element={<AuthPortal />} />
-            <Route path="/login/citizen" element={<CitizenLogin />} />
-            <Route path="/login/officer" element={<OfficerLogin />} />
-            <Route path="/login/admin" element={<AdminLogin />} />
-            <Route path="/register" element={<CitizenRegister />} />
-            <Route path="/access-denied" element={<AccessDenied />} />
+        <Routes>
+          {/* Public Overview & Landing */}
+          <Route path="/" element={<LandingHero onGetStarted={handleGetStarted} />} />
+          
+          {/* Authentication & Access Control Routes */}
+          <Route path="/login" element={<AuthPortal />} />
+          <Route path="/login/citizen" element={<CitizenLogin />} />
+          <Route path="/login/officer" element={<OfficerLogin />} />
+          <Route path="/login/admin" element={<AdminLogin />} />
+          <Route path="/register" element={<CitizenRegister />} />
+          <Route path="/access-denied" element={<AccessDenied />} />
 
-            {/* Protected Citizen Routes */}
-            <Route
-              path="/citizen"
-              element={
-                <ProtectedRoute allowedRoles={['citizen']}>
-                  <CitizenDashboard complaints={complaints} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/citizen/report"
-              element={
-                <ProtectedRoute allowedRoles={['citizen']}>
-                  <CitizenDashboard complaints={complaints} onRefresh={loadData} initialTab="report" />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/citizen/complaints"
-              element={
-                <ProtectedRoute allowedRoles={['citizen']}>
-                  <CitizenDashboard complaints={complaints} onRefresh={loadData} initialTab="track" />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/citizen/complaints/:id"
-              element={
-                <ProtectedRoute allowedRoles={['citizen']}>
-                  <CitizenDashboard complaints={complaints} onRefresh={loadData} initialTab="track" />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/citizen/profile"
-              element={
-                <ProtectedRoute allowedRoles={['citizen']}>
-                  <CitizenDashboard complaints={complaints} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
+          {/* Protected Citizen Routes */}
+          <Route
+            path="/citizen"
+            element={
+              <ProtectedRoute allowedRoles={['citizen']}>
+                <CitizenDashboard complaints={complaints} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/citizen/report"
+            element={
+              <ProtectedRoute allowedRoles={['citizen']}>
+                <CitizenDashboard complaints={complaints} onRefresh={loadData} initialTab="report" />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/citizen/complaints"
+            element={
+              <ProtectedRoute allowedRoles={['citizen']}>
+                <CitizenDashboard complaints={complaints} onRefresh={loadData} initialTab="track" />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/citizen/complaints/:id"
+            element={
+              <ProtectedRoute allowedRoles={['citizen']}>
+                <CitizenDashboard complaints={complaints} onRefresh={loadData} initialTab="track" />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/citizen/profile"
+            element={
+              <ProtectedRoute allowedRoles={['citizen']}>
+                <CitizenDashboard complaints={complaints} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
 
-            {/* Protected Municipal Officer Routes */}
-            <Route
-              path="/officer"
-              element={
-                <ProtectedRoute allowedRoles={['officer']}>
-                  <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/officer/complaints"
-              element={
-                <ProtectedRoute allowedRoles={['officer']}>
-                  <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/officer/complaints/:id"
-              element={
-                <ProtectedRoute allowedRoles={['officer']}>
-                  <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/officer/map"
-              element={
-                <ProtectedRoute allowedRoles={['officer']}>
-                  <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/officer/verification"
-              element={
-                <ProtectedRoute allowedRoles={['officer']}>
-                  <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/officer/escalations"
-              element={
-                <ProtectedRoute allowedRoles={['officer']}>
-                  <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
-                </ProtectedRoute>
-              }
-            />
+          {/* Protected Municipal Officer Routes */}
+          <Route
+            path="/officer"
+            element={
+              <ProtectedRoute allowedRoles={['officer']}>
+                <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/officer/complaints"
+            element={
+              <ProtectedRoute allowedRoles={['officer']}>
+                <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/officer/complaints/:id"
+            element={
+              <ProtectedRoute allowedRoles={['officer']}>
+                <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/officer/map"
+            element={
+              <ProtectedRoute allowedRoles={['officer']}>
+                <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/officer/verification"
+            element={
+              <ProtectedRoute allowedRoles={['officer']}>
+                <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/officer/escalations"
+            element={
+              <ProtectedRoute allowedRoles={['officer']}>
+                <OfficerDashboard complaints={complaints} stats={stats} onRefresh={loadData} />
+              </ProtectedRoute>
+            }
+          />
 
-            {/* Protected Executive Admin Routes */}
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard
-                    complaints={complaints}
-                    stats={stats}
-                    onRefresh={loadData}
-                    onSelectComplaint={handleInspectFromMap}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/complaints"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard
-                    complaints={complaints}
-                    stats={stats}
-                    onRefresh={loadData}
-                    onSelectComplaint={handleInspectFromMap}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/map"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard
-                    complaints={complaints}
-                    stats={stats}
-                    onRefresh={loadData}
-                    onSelectComplaint={handleInspectFromMap}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/reports"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard
-                    complaints={complaints}
-                    stats={stats}
-                    onRefresh={loadData}
-                    onSelectComplaint={handleInspectFromMap}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/escalations"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard
-                    complaints={complaints}
-                    stats={stats}
-                    onRefresh={loadData}
-                    onSelectComplaint={handleInspectFromMap}
-                  />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/admin/settings"
-              element={
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard
-                    complaints={complaints}
-                    stats={stats}
-                    onRefresh={loadData}
-                    onSelectComplaint={handleInspectFromMap}
-                  />
-                </ProtectedRoute>
-              }
-            />
+          {/* Protected Executive Admin Routes */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard
+                  complaints={complaints}
+                  stats={stats}
+                  onRefresh={loadData}
+                  onSelectComplaint={handleInspectFromMap}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/complaints"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard
+                  complaints={complaints}
+                  stats={stats}
+                  onRefresh={loadData}
+                  onSelectComplaint={handleInspectFromMap}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/map"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard
+                  complaints={complaints}
+                  stats={stats}
+                  onRefresh={loadData}
+                  onSelectComplaint={handleInspectFromMap}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/reports"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard
+                  complaints={complaints}
+                  stats={stats}
+                  onRefresh={loadData}
+                  onSelectComplaint={handleInspectFromMap}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/escalations"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard
+                  complaints={complaints}
+                  stats={stats}
+                  onRefresh={loadData}
+                  onSelectComplaint={handleInspectFromMap}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminDashboard
+                  complaints={complaints}
+                  stats={stats}
+                  onRefresh={loadData}
+                  onSelectComplaint={handleInspectFromMap}
+                />
+              </ProtectedRoute>
+            }
+          />
 
-            {/* Catch-all */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        )}
-
+          {/* Catch-all: redirect safely to root */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       {/* Civic Footer */}

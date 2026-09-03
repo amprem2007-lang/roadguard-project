@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 
 import en from '../locales/en.json';
 import hi from '../locales/hi.json';
@@ -54,7 +54,7 @@ export function LanguageProvider({ children }) {
     }
   });
 
-  const setLanguage = (langCode) => {
+  const setLanguage = useCallback((langCode) => {
     if (translations[langCode]) {
       setLanguageState(langCode);
       try {
@@ -63,15 +63,17 @@ export function LanguageProvider({ children }) {
         console.error('Failed to persist language choice:', e);
       }
     }
-  };
+  }, []);
 
-  const currentLang = SUPPORTED_LANGUAGES.find(l => l.code === language) || SUPPORTED_LANGUAGES[0];
+  const currentLang = useMemo(() => {
+    return SUPPORTED_LANGUAGES.find(l => l.code === language) || SUPPORTED_LANGUAGES[0];
+  }, [language]);
 
   /**
    * Translates key with dot-notation and interpolation params
    * e.g. t('nav.escalatedAlert', { count: 3 })
    */
-  const t = (key, params = {}) => {
+  const t = useCallback((key, params = {}) => {
     if (!key) return '';
 
     const keys = key.split('.');
@@ -84,6 +86,7 @@ export function LanguageProvider({ children }) {
     for (const k of keys) {
       value = value ? value[k] : undefined;
       fallbackVal = fallbackVal ? fallbackVal[k] : undefined;
+      if (current === undefined && fallback === undefined) break;
     }
 
     let finalStr = value !== undefined ? value : (fallbackVal !== undefined ? fallbackVal : key);
@@ -95,18 +98,18 @@ export function LanguageProvider({ children }) {
     }
 
     return finalStr;
-  };
+  }, [language]);
+
+  const contextValue = useMemo(() => ({
+    language,
+    setLanguage,
+    t,
+    languages: SUPPORTED_LANGUAGES,
+    currentLang
+  }), [language, setLanguage, t, currentLang]);
 
   return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        setLanguage,
-        t,
-        languages: SUPPORTED_LANGUAGES,
-        currentLang
-      }}
-    >
+    <LanguageContext.Provider value={contextValue}>
       {children}
     </LanguageContext.Provider>
   );
