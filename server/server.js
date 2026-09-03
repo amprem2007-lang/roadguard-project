@@ -50,10 +50,18 @@ app.get('/', (req, res) => {
   });
 });
 
+// Catch-all 404 handler for API routes - ALWAYS return JSON
+app.all('/api/*', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `API endpoint not found: ${req.method} ${req.originalUrl}`
+  });
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Server error handler caught:', err);
-  res.status(500).json({
+  res.status(err.status || 500).json({
     success: false,
     message: err.message || 'Internal Server Error'
   });
@@ -68,7 +76,7 @@ process.on('uncaughtException', (err) => {
   console.error('⚠️ [Server] Uncaught Exception:', err);
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`====================================================`);
   console.log(`🛡️  ROAD GUARD AI API Server running on port ${PORT}`);
   console.log(`📡 URL: http://localhost:${PORT}`);

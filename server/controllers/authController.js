@@ -64,13 +64,16 @@ async function registerCitizen(req, res) {
 
     return res.status(201).json({
       success: true,
-      message: 'Citizen account registered successfully.',
+      message: 'Registration successful',
       token,
       user: sanitizeUser(newUser)
     });
   } catch (err) {
     console.error('Registration error:', err);
-    return res.status(500).json({ success: false, message: 'Registration failed. Please try again.' });
+    return res.status(500).json({
+      success: false,
+      message: err.message || 'Registration failed. Please try again.'
+    });
   }
 }
 

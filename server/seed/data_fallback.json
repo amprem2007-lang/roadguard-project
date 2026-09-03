@@ -148,15 +148,17 @@
       ]
     },
     {
+      "_id": "6a989f2862c4ddb2c17a3a26",
       "id": "RG-2026-0002",
       "complaintId": "RG-2026-0002",
       "description": "Severe waterlogging overflowing onto pedestrian sidewalk after rain. Drainage completely blocked.",
       "issueType": "Waterlogging",
       "imageUrl": "https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=800&q=80",
+      "videoUrl": "",
       "latitude": 12.981,
       "longitude": 77.601,
       "address": "Commercial Street Crossway, Ward 7",
-      "status": "In Progress",
+      "status": "Escalated",
       "severity": "Critical",
       "riskScore": 91,
       "aiConfidence": 95.8,
@@ -168,38 +170,59 @@
         "Water depth > 18cm"
       ],
       "possibleDuplicate": false,
+      "duplicateOf": null,
+      "duplicateDistance": null,
       "department": "Stormwater / Drainage Department",
       "priority": "P1 - Critical",
-      "createdAt": "2026-09-02T14:11:52.161Z",
       "deadline": "2026-09-03T02:11:52.161Z",
-      "escalated": false,
-      "reportedBy": "Karthik Rao",
+      "escalated": true,
+      "escalationReason": "Complaint escalated due to missed deadline.",
+      "beforeImage": "",
+      "afterImage": "",
+      "repairNotes": "",
+      "repairSubmittedAt": null,
+      "verificationScore": 0,
+      "verificationStatus": "Pending",
       "timeline": [
         {
           "stage": "Reported",
           "status": "Submitted",
           "timestamp": "2026-09-02T14:11:52.161Z",
-          "note": "Reported by local merchant."
+          "note": "Reported by local merchant.",
+          "_id": "6a989f2862c4ddb2c17a3a27"
         },
         {
           "stage": "AI Triaged",
           "status": "AI Verified",
           "timestamp": "2026-09-02T14:17:52.161Z",
-          "note": "AI classified stormwater drainage failure."
+          "note": "AI classified stormwater drainage failure.",
+          "_id": "6a989f2862c4ddb2c17a3a28"
         },
         {
           "stage": "Department Assigned",
           "status": "Assigned",
           "timestamp": "2026-09-02T14:41:52.161Z",
-          "note": "Assigned to Stormwater Team 2."
+          "note": "Assigned to Stormwater Team 2.",
+          "_id": "6a989f2862c4ddb2c17a3a29"
         },
         {
           "stage": "Work Started",
           "status": "In Progress",
           "timestamp": "2026-09-02T20:11:52.161Z",
-          "note": "Drainage suction truck deployed to site."
+          "note": "Drainage suction truck deployed to site.",
+          "_id": "6a989f2862c4ddb2c17a3a2a"
+        },
+        {
+          "stage": "SLA Escalation",
+          "status": "Escalated",
+          "timestamp": "2026-09-03T03:33:58.765Z",
+          "note": "Complaint automatically escalated due to breach of severity-based SLA deadline.",
+          "_id": "6a98eaa6c7e4b4d651e071c7"
         }
-      ]
+      ],
+      "reportedBy": "Karthik Rao",
+      "createdAt": "2026-09-02T14:11:52.161Z",
+      "__v": 0
     },
     {
       "id": "RG-2026-0003",
@@ -868,6 +891,21 @@
       "department": "Municipal Administration",
       "preferredLanguage": "en",
       "passwordHash": "$2b$10$EEgoLJ.a9wWszOg.ylj3sORv3MuUeGW4Da8/mmNCf7Xqx1exU2pqG"
+    },
+    {
+      "id": "usr-e9ebf9eb",
+      "name": "Kavita Nair 7050",
+      "email": "kavita.7050@civicmail.in",
+      "mobile": "987657050",
+      "passwordHash": "$2b$10$xtHkUr1xVIgfRBid0nknZ.PLY0gASznyiRCLp1q1oEV7WLoDOBPyi",
+      "role": "citizen",
+      "department": "",
+      "badgeNumber": "",
+      "adminId": "",
+      "preferredLanguage": "ta",
+      "createdAt": "2026-09-03T03:33:57.711Z",
+      "_id": "6a98eaa5c7e4b4d651e071c1",
+      "__v": 0
     }
   ],
   "departments": [

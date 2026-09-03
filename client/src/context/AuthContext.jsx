@@ -5,6 +5,44 @@ const AuthContext = createContext();
 
 const TOKEN_KEY = 'roadguard_auth_token';
 
+/**
+ * Robust JSON request helper that prevents raw HTML parse errors
+ */
+async function safeRequestJson(url, options = {}) {
+  let res;
+  try {
+    res = await fetch(url, options);
+  } catch (err) {
+    throw new Error('Unable to reach Road Guard AI server. Please verify backend is running on port 5000.');
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  let data;
+
+  if (contentType.includes('application/json')) {
+    try {
+      data = await res.json();
+    } catch (parseErr) {
+      throw new Error('Server returned malformed JSON response.');
+    }
+  } else {
+    const rawText = await res.text();
+    // Check if it's an error message or HTML document
+    const cleanSnippet = rawText.replace(/<[^>]*>?/gm, '').trim();
+    throw new Error(
+      cleanSnippet && cleanSnippet.length < 150
+        ? cleanSnippet
+        : `Server communication error (${res.status} ${res.statusText}). Please check backend service.`
+    );
+  }
+
+  if (!res.ok || data.success === false) {
+    throw new Error(data.message || `Request failed with status ${res.status}`);
+  }
+
+  return data;
+}
+
 export function AuthProvider({ children }) {
   const { setLanguage } = useTranslation();
   const [token, setToken] = useState(() => {
@@ -53,27 +91,23 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        const res = await fetch('/api/auth/me', {
+        const data = await safeRequestJson('/api/auth/me', {
           headers: {
             'Authorization': `Bearer ${storedToken}`
           }
         });
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.user) {
-            setUser(data.user);
-            if (data.user.preferredLanguage) {
-              setLanguage(data.user.preferredLanguage);
-            }
-          } else {
-            updateSession(null, null);
+        if (data && data.success && data.user) {
+          setUser(data.user);
+          if (data.user.preferredLanguage) {
+            setLanguage(data.user.preferredLanguage);
           }
         } else {
           updateSession(null, null);
         }
       } catch (err) {
-        console.error('Session restore error:', err);
+        console.warn('Session restore note:', err.message);
+        updateSession(null, null);
       } finally {
         setIsLoading(false);
       }
@@ -84,16 +118,11 @@ export function AuthProvider({ children }) {
 
   // Citizen Login
   const loginCitizen = async (identifier, password) => {
-    const res = await fetch('/api/auth/login', {
+    const data = await safeRequestJson('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Citizen authentication failed.');
-    }
 
     updateSession(data.token, data.user);
     return data.user;
@@ -101,16 +130,11 @@ export function AuthProvider({ children }) {
 
   // Municipal Officer Login
   const loginOfficer = async (identifier, password) => {
-    const res = await fetch('/api/auth/officer-login', {
+    const data = await safeRequestJson('/api/auth/officer-login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Municipal officer authentication failed.');
-    }
 
     updateSession(data.token, data.user);
     return data.user;
@@ -118,16 +142,11 @@ export function AuthProvider({ children }) {
 
   // Administrator Login
   const loginAdmin = async (identifier, password) => {
-    const res = await fetch('/api/auth/admin-login', {
+    const data = await safeRequestJson('/api/auth/admin-login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ identifier, password })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Administrator authentication failed.');
-    }
 
     updateSession(data.token, data.user);
     return data.user;
@@ -135,16 +154,11 @@ export function AuthProvider({ children }) {
 
   // Citizen Registration
   const registerCitizen = async (formPayload) => {
-    const res = await fetch('/api/auth/register', {
+    const data = await safeRequestJson('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(formPayload)
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Registration failed.');
-    }
 
     updateSession(data.token, data.user);
     return data.user;
@@ -154,13 +168,13 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     try {
       if (token) {
-        await fetch('/api/auth/logout', {
+        await safeRequestJson('/api/auth/logout', {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${token}` }
         });
       }
     } catch (e) {
-      console.warn('Logout API notification warning:', e);
+      console.warn('Logout notification note:', e.message);
     } finally {
       updateSession(null, null);
     }

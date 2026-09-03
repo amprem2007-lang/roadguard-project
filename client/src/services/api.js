@@ -2,17 +2,29 @@
 
 const API_BASE = '/api';
 
+async function parseApiResponse(res, fallbackError) {
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.message || fallbackError || `Request failed with status ${res.status}`);
+    }
+    return data;
+  }
+  const text = await res.text();
+  const cleanSnippet = text.replace(/<[^>]*>?/gm, '').trim();
+  throw new Error(cleanSnippet && cleanSnippet.length < 150 ? cleanSnippet : fallbackError || `Request failed with status ${res.status}`);
+}
+
 export async function fetchComplaints(params = {}) {
   const query = new URLSearchParams(params).toString();
   const res = await fetch(`${API_BASE}/complaints${query ? `?${query}` : ''}`);
-  if (!res.ok) throw new Error('Failed to fetch complaints');
-  return res.json();
+  return parseApiResponse(res, 'Failed to fetch complaints');
 }
 
 export async function fetchComplaintById(id) {
   const res = await fetch(`${API_BASE}/complaints/${id}`);
-  if (!res.ok) throw new Error('Failed to fetch complaint');
-  return res.json();
+  return parseApiResponse(res, 'Failed to fetch complaint details');
 }
 
 export async function submitComplaint(payload) {
@@ -31,19 +43,14 @@ export async function submitComplaint(payload) {
     headers,
     body
   });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || 'Failed to submit complaint');
-  }
-  return res.json();
+  return parseApiResponse(res, 'Failed to submit complaint');
 }
 
 export async function startWork(id) {
   const res = await fetch(`${API_BASE}/complaints/${id}/start-work`, {
     method: 'POST'
   });
-  if (!res.ok) throw new Error('Failed to start work');
-  return res.json();
+  return parseApiResponse(res, 'Failed to start work on complaint');
 }
 
 export async function submitRepair(id, payload) {
@@ -62,8 +69,7 @@ export async function submitRepair(id, payload) {
     headers,
     body
   });
-  if (!res.ok) throw new Error('Failed to submit repair');
-  return res.json();
+  return parseApiResponse(res, 'Failed to submit repair proof');
 }
 
 export async function verifyRepair(id, options = {}) {
@@ -72,38 +78,33 @@ export async function verifyRepair(id, options = {}) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(options)
   });
-  if (!res.ok) throw new Error('Failed to verify repair');
-  return res.json();
+  return parseApiResponse(res, 'Failed to verify repair');
 }
 
 export async function fetchDashboardStats() {
   const res = await fetch(`${API_BASE}/dashboard/stats`);
-  if (!res.ok) throw new Error('Failed to fetch dashboard stats');
-  return res.json();
+  return parseApiResponse(res, 'Failed to fetch dashboard statistics');
 }
 
 export async function seedDemoData() {
   const res = await fetch(`${API_BASE}/demo/seed`, {
     method: 'POST'
   });
-  if (!res.ok) throw new Error('Failed to seed demo data');
-  return res.json();
+  return parseApiResponse(res, 'Failed to seed database');
 }
 
 export async function simulateOverdue(id) {
   const res = await fetch(`${API_BASE}/demo/simulate-overdue/${id}`, {
     method: 'POST'
   });
-  if (!res.ok) throw new Error('Failed to simulate overdue');
-  return res.json();
+  return parseApiResponse(res, 'Failed to simulate overdue');
 }
 
 export async function simulateDuplicate() {
   const res = await fetch(`${API_BASE}/demo/simulate-duplicate`, {
     method: 'POST'
   });
-  if (!res.ok) throw new Error('Failed to simulate duplicate');
-  return res.json();
+  return parseApiResponse(res, 'Failed to simulate duplicate');
 }
 
 export async function analyzeImageStandalone(payload) {
@@ -121,6 +122,5 @@ export async function analyzeImageStandalone(payload) {
     headers,
     body
   });
-  if (!res.ok) throw new Error('Failed to analyze image');
-  return res.json();
+  return parseApiResponse(res, 'Failed to analyze image');
 }
